@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Welcome To My Personal Website </title>
+    <style>
+
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #FCE4EC;
+            color: #172554;
+            min-height: 100vh;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 28px;
+            padding: 26px 20px;
+            position: sticky;
+            top: 0;
+            background: #172554;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #FCE4EC;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 7px 4px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8EC5F0;
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .section {
+            display: none;
+            padding: 70px 20px 90px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .section:target {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #home {
+            display: block;
+        }
+
+        body:has(#about:target) #home,
+        body:has(#education:target) #home,
+        body:has(#gallery:target) #home,
+        body:has(#contact:target) #home {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            color: #172554;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .divider {
+            width: 70px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #7dd3c0, transparent);
+            margin: 20px auto 30px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #263B68;
+            font-size: 17px;
+            margin-bottom: 14px;
+        }
+
+        .description {
+            text-align: center;
+            color: #493044;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 12px;
+        }
+
+        .invite {
+            text-align: center;
+            color: #263B68;
+            font-style: italic;
+        }
+
+        /* CARD */
+
+        .card {
+            background: rgba(255,255,255,0.65);
+            border: 1px solid #F8BBD0;
+            border-radius: 18px;
+            padding: 36px;
+            margin-top: 10px;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #263B68;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .card p {
+            color: #263B68;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 270px;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 5px solid #F8BBD0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+            transition: 0.3s;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.03);
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            color: #263B68;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            color: #263B68;
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .education-item {
+            background: #FFF0F5;
+            border: 1px solid #F8BBD0;
+            border-radius: 18px;
+            padding: 25px 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .education-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .education-item img {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+            margin-bottom: 18px;
+        }
+
+        .education-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: #263B68;
+            margin-bottom: 10px;
+        }
+
+        .education-item .year {
+            color: #9D5473;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .education-item p {
+            color: #263B68;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .gallery-item {
+            background: #FFF0F5;
+            border: 1px solid #F8BBD0;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            color: #172554;
+            font-weight: 500;
+        }
+
+        .contact-item {
+            margin-bottom: 18px;
+            font-size: 15.5px;
+            color: #263B68;
+        }
+
+        .contact-item strong {
+            color: #172554;
+            display: inline-block;
+            min-width: 100px;
+        }
+
+        @media (max-width: 700px) {
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .education-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            nav {
+                gap: 12px;
+                padding: 18px 10px;
+            }
+
+            nav a {
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+
+            .section {
+                padding: 45px 15px 60px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-image img {
+                height: 270px;
+                max-width: 220px;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item img {
+                height: 230px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="home" class="section">
+
+        <h1> HELLO! </h1>
+        <div class="divider"></div>
+        <p class="tagline"> Welcome to my personal website </p>
+        <p class="description">
+            Everyone has a story to tell, and this is mine.
+            Through this website, I share my personal journey,
+            memorable experiences, interests and dreams.
+            I hope you enjoy exploring my little world!
+        </p>
+        <p class="invite"> Take a look around and enjoy exploring! </p>
+
+    </section>
+
+    <section id="about" class="section">
+
+        <h1>About</h1>
+
+        <div class="divider"></div>
+        <div class="card">
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="image/about.jpg" alt="My Picture">
+                </div>
+
+                <div class="about-text">
+
+                    <h2>About Me</h2>
+                    <p>
+                        Hello, I'm
+                        <strong>Nur Sumaiyah Batrisyal Nabila Ismail</strong>,
+                        but you can call me Sumai.
+                        I am currently a Diploma in Information
+                        Management student at Universiti Teknologi
+                        MARA (UiTM) Cawangan Kelantan.
+                    </p>
+                    <p>
+                        My goal is to continue improving myself,
+                        gain more knowledge and achieve success
+                        in both my academic and personal life.
+                    </p>
+                    <p>
+                        Every day is a new opportunity to learn,
+                        grow and become better.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section id="education" class="section">
+
+        <h1>Education</h1>
+        <div class="divider"></div>
+        <div class="card">
+
+            <h2 align="center">My Education Journey</h2>
+
+            <div class="education-grid">
+
+                <div class="education-item">
+                    <img src="image/skkbtd.jpeg" alt="Primary School Logo">
+                    <h3>Primary Education</h3>
+                    <div class="year"> 2013 – 2018 </div>
+                    <p> SK. Kg Baru Tok Dor </p>
+                </div>
+
+                <div class="education-item">
+                    <img src="image/smktd.jpeg" alt="Secondary School Logo">
+                    <h3>Secondary Education</h3>
+                    <div class="year"> 2019 – 2023 </div>
+                    <p> SMK Tok Dor </p>
+                </div>
+
+                <div class="education-item">
+                    <img src="image/campus.jpeg" alt="UiTM Logo">
+                    <h3>Higher Education</h3>
+                    <div class="year"> 2024 – 2027 </div>
+                    <p> Diploma in Information Management <br>
+                        Universiti Teknologi MARA
+                        (UiTM) Cawangan Kelantan
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section id="gallery" class="section">
+
+        <h1>Gallery</h1>
+
+        <div class="divider"></div>
+
+        <div class="card">
+
+            <h2 align="center">Captured Moments</h2>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-item">
+                    <img src="image/moments.jpg" alt="Family">
+                    <div class="gallery-caption"> Family </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="image/lovers.jpg" alt="Lovers">
+                    <div class="gallery-caption"> Lovers </div>
+                </div>
+
+
+                <div class="gallery-item">
+                    <img src="image/friends.jpg" alt="Friends">
+                    <div class="gallery-caption"> Friends </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="image/227L.jpg" alt="227L Roomies">
+                    <div class="gallery-caption"> 227L Roomies </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="image/girlies.jpg" alt="5D Girlies">
+                    <div class="gallery-caption"> 5D Girlies </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="image/5D.jpg" alt="Classmates">
+                    <div class="gallery-caption"> Classmates </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section id="contact" class="section">
+
+        <h1>Contact</h1>
+        <div class="divider"></div>
+        <div class="card">
+
+            <h2 align="center">Let's Connect</h2>
+
+            <div class="contact-item">
+                <strong>Email</strong> batrisyalnabila@gmail.com
+            </div>
+
+            <div class="contact-item">
+                <strong>Phone</strong> +60 13-910 9160
+            </div>
+
+            <div class="contact-item">
+                <strong>Location</strong> Besut, Terengganu, Malaysia
+            </div>
+
+            <div class="contact-item">
+                <strong>University</strong> UiTM Cawangan Kelantan
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>
